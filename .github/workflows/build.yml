@@ -35,9 +35,9 @@ jobs:
         run: |
           docker run -e PYTHON_VERSION="${{ matrix.python_version }}" -it -d -v ${{ github.workspace }}:/io -w /io --name builder quay.io/pypa/${{ matrix.manylinux_tag }}_armv7l:latest sh
           docker ps
-          docker exec -t --name builder sh ${{ matrix.prepare_script }}
-          docker exec -e PYTHON_VERSION="${{ matrix.python_version }}" -t --user builder --name builder sh build.sh
-          docker exec -t --name builder sh post-build.sh
+          docker exec -t builder sh ${{ matrix.prepare_script }}
+          docker exec -e PYTHON_VERSION="${{ matrix.python_version }}" -t --user builder builder sh build.sh
+          docker exec -t builder sh post-build.sh
           docker stop builder
           MYNAME=$(id -un)
           MYGROUP=$(id -gn)
