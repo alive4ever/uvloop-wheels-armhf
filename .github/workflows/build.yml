@@ -33,10 +33,10 @@ jobs:
         uses: actions/checkout@v7
       - name: Building uvloop
         run: |
-          docker run -e PYTHON_VERSION="${{ matrix.python_version }}" -d -v ${{ github.workspace }}:/io -w /io --name builder quay.io/pypa/${{ matrix.manylinux_tag }}_armv7l:latest
-          docker exec builder sh ${{ matrix.prepare_script }}
-          docker exec --user builder builder sh build.sh
-          docker exec builder sh post-build.sh
+          docker run -e PYTHON_VERSION="${{ matrix.python_version }}" -it -d -v ${{ github.workspace }}:/io -w /io --name builder quay.io/pypa/${{ matrix.manylinux_tag }}_armv7l:latest
+          docker exec -t builder sh ${{ matrix.prepare_script }}
+          docker exec -t --user builder builder sh build.sh
+          docker exec -t builder sh post-build.sh
           docker stop builder
           MYNAME=$(id -un)
           MYGROUP=$(id -gn)
