@@ -39,9 +39,15 @@ jobs:
           docker ps
           echo "Running ${{ matrix.prepare_script }}"
           docker exec -t builder sh ${{ matrix.prepare_script }}
+          docker stop builder
           echo "Running build script"
+          docker start builder
+          docker ps
           docker exec -e PYTHON_VERSION="${{ matrix.python_version }}" -t --user builder builder sh build.sh
+          docker stop builder
           echo "Running post-build script"
+          docker start builder
+          docker ps
           docker exec -t builder sh post-build.sh
           docker stop builder
           MYNAME=$(id -un)
