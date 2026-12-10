@@ -34,7 +34,7 @@ jobs:
       - name: Building uvloop
         run: |
           docker create -e PYTHON_VERSION="${{ matrix.python_version }}" -it -v ${{ github.workspace }}:/io -w /io --name builder quay.io/pypa/${{ matrix.manylinux_tag }}_armv7l:latest
-          docker run -it -d builder
+          docker start builder
           docker ps
           docker exec -t builder sh ${{ matrix.prepare_script }}
           docker exec -e PYTHON_VERSION="${{ matrix.python_version }}" -t --user builder builder sh build.sh
